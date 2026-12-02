@@ -127,6 +127,10 @@ function blocoDePromocoes(promocoes) {
       quando = 'Vale hoje';
       classeQuando = 'oferta-quando oferta-quando-hoje';
     }
+    let aviso = '';
+    if (promocaoSoNaLoja(promocao)) {
+      aviso = `<p class="mt-1 text-sm leading-relaxed"><strong>${limpar(avisoSoNaLoja(promocao))}</strong></p>`;
+    }
     html += `
       <li class="produto-oferta">
         <p class="oferta-desconto">${limpar(promocao.selo || 'Oferta')}</p>
@@ -135,7 +139,7 @@ function blocoDePromocoes(promocoes) {
             <strong class="text-lg leading-tight">${limpar(promocao.titulo)}</strong>
             <span class="${classeQuando}">${quando}</span>
           </p>
-          <p class="mt-1 text-sm leading-relaxed">${limpar(promocao.agenda)}. Vale em: ${limpar(promocao.lojas)}.</p>
+          <p class="mt-1 text-sm leading-relaxed">${limpar(promocao.agenda)}. Vale em: ${limpar(promocao.lojas)}.</p>${aviso}
         </div>
       </li>`;
   }

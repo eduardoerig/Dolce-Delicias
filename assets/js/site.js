@@ -86,7 +86,11 @@ function cardDoProduto(produto) {
 
   let selo = '';
   if (promocaoDoSelo) {
-    selo = `<p class="cartao-selos"><span class="selo selo-promo">${limpar(promocaoDoSelo.selo || 'Promoção')}</span></p>`;
+    let textoSelo = promocaoDoSelo.selo || 'Promoção';
+    if (promocaoSoNaLoja(promocaoDoSelo)) {
+      textoSelo += ' · só na loja';
+    }
+    selo = `<p class="cartao-selos"><span class="selo selo-promo">${limpar(textoSelo)}</span></p>`;
   }
 
   let botao = '<span class="cartao-indisponivel">Indisponível hoje</span>';
