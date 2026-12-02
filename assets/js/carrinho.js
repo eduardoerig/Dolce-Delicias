@@ -126,6 +126,12 @@ function linhaDoCarrinho(item) {
     subtotal = `<s class="item-pedido-cheio">${dinheiro(valores.cheio)}</s> ${dinheiro(valores.final)}`;
     promo = `
           <p class="item-pedido-promo">${limpar(valores.promocao.titulo)} −${valores.promocao.desconto}% · válido na ${limpar(site.matriz.nome)}</p>`;
+  } else {
+    const soNaLoja = promocaoSoNaLojaDoProduto(item.slug);
+    if (soNaLoja !== null) {
+      promo = `
+          <p class="item-pedido-promo">${limpar(soNaLoja.titulo)}: ${limpar(avisoSoNaLoja(soNaLoja))}</p>`;
+    }
   }
 
   let menosDesligado = "";

@@ -69,6 +69,11 @@ function mostrarPromocoes() {
         </li>`;
     }
 
+    let aviso = '';
+    if (promocaoSoNaLoja(promocao)) {
+      aviso = `<p class="oferta-texto"><strong>${limpar(avisoSoNaLoja(promocao))}</strong></p>`;
+    }
+
     ofertas += `
       <li class="oferta">
         <div class="oferta-selo">
@@ -81,7 +86,7 @@ function mostrarPromocoes() {
           <ul class="oferta-regras">
             <li>${ICONE_CALENDARIO}${limpar(promocao.agenda)}</li>
             <li>${ICONE_LOCAL}Vale em: ${limpar(promocao.lojas)}</li>
-          </ul>
+          </ul>${aviso}
         </div>
         <div class="oferta-produtos"><ul>${fotos}</ul></div>
       </li>`;

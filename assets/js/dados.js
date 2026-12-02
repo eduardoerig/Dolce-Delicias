@@ -353,6 +353,31 @@ function melhorPromocao(slug) {
   return melhor;
 }
 
+// Promoção sem a matriz: o pedido do site (que vai para a matriz) não leva o desconto.
+function promocaoSoNaLoja(promocao) {
+  return !!(site && site.matriz) && !promocao.unidades.includes(site.matriz.slug);
+}
+
+// ALTERAR: aviso de promoção que só vale comprando na loja.
+function avisoSoNaLoja(promocao) {
+  return 'Só comprando na loja (' + promocao.lojas + '). Pedidos pelo site vão para a ' +
+    site.matriz.nome + ' e não têm este desconto.';
+}
+
+// Para o carrinho: promoção do produto que só vale na loja, quando o site não dá desconto.
+function promocaoSoNaLojaDoProduto(slug) {
+  if (!site) {
+    return null;
+  }
+  for (let i = 0; i < site.promocoes.length; i++) {
+    const promocao = site.promocoes[i];
+    if (promocaoSoNaLoja(promocao) && promocao.produtosDaPromocao.some(p => p.slug === slug)) {
+      return promocao;
+    }
+  }
+  return null;
+}
+
 function valorComDesconto(valor, desconto) {
   return Math.round(valor * (100 - desconto)) / 100;
 }
@@ -385,7 +410,8 @@ function linkWhatsapp(unidade, mensagem) {
 
 // Troca os caracteres especiais para o texto não virar HTML.
 function limpar(texto) {
-  return String(texto)
+  // Campo vazio no Studio vem null/undefined: vira texto vazio, não "undefined".
+  return String(texto ?? '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')

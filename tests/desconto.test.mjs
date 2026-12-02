@@ -81,3 +81,12 @@ test('linha do carrinho: promo só quando há desconto', () => {
   const sem = cart.linhaDoCarrinho({...base, slug: 'p9'});
   assert.doesNotMatch(sem, /item-pedido-promo|item-pedido-cheio/);
 });
+test('promoção sem a matriz: carrinho avisa que é só na loja e não dá desconto', () => {
+  const loja = {...promo('Café', 50, true, ['u5'], ['cafe']), lojas: 'Unidade 5'};
+  cart.novoSite.promocoes.push(loja);
+  const linha = cart.linhaDoCarrinho({id: 'cafe', slug: 'cafe', nome: 'Café', por: 'un', preco: 7, qtd: 1, min: 1, passo: 1});
+  assert.match(linha, /Café: Só comprando na loja \(Unidade 5\)\. Pedidos pelo site vão para a Matriz — Centro e não têm este desconto\./);
+  assert.doesNotMatch(linha, /item-pedido-cheio/);
+  assert.equal(cart.promocaoSoNaLojaDoProduto('p1'), null);
+  cart.novoSite.promocoes.pop();
+});
